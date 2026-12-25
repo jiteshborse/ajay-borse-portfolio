@@ -43,7 +43,7 @@ All personal content, work logs, projects, tech nodes, education, certifications
 
 | Section | Anchor | Highlights |
 | :--- | :--- | :--- |
-| **Hero** | `#hero` | Animated HTML5 Canvas twilight bokeh backdrop, live announcement pill for **StockMind AI**, display serif/sans headline, and an in-place morphing **Let's Connect** action bar (Email, LinkedIn, GitHub, Substack). |
+| **Hero** | `#hero` | Responsive editorial split featuring an animated **3D Portrait Stage** (`ajay-portrait.jpg`) with mouse-tilt parallax, dynamic glass sheen, pulsing indigo/cyan aurora glow, rotating conic-gradient rim border, orbiting dashed ring, and floating status badges alongside the display headline, live **StockMind AI** pill, morphing **Let's Connect** bar, and **Resume** button. |
 | **Work Experience** | `#experience` | Interactive skeuomorphic **Field Journal** leather binder featuring bronze clasps, ruled cream paper, metallic rings, masking-tape sticky notes, handwritten annotations, and a paperclip-pinned toolbox index card. Renders as a **2-page spread (`01 / 03`)** on desktop (`lg+`) and a **single-page flipbook (`01 / 06`)** on tablet/mobile. |
 | **Curated Works** | `#projects` | Sticky `3fr / 2fr` desktop split showcase (stacked cards on `< lg`) with spinning CSS conic-gradient borders, colored sparkle highlights, and crisp coded 3D layered SaaS dashboard previews for each project. |
 | **Tech Stack** | `#tech` | Responsive `gsap.matchMedia()` ScrollTrigger canvas morphing from an orbiting node ellipse into a 5-column architecture diagram connected by animated gold SVG bezier pulses on desktop/tablet, plus a clean 2-column grid on mobile. |
@@ -93,7 +93,9 @@ All personal content, work logs, projects, tech nodes, education, certifications
 ```text
 ajay-borse-portfolio/
 ├── public/
-│   └── Ajay_Borse_Resume.pdf           # Static downloadable & embedded resume PDF
+│   ├── Ajay_Borse_Resume.pdf           # Static downloadable & embedded resume PDF
+│   └── images/
+│       └── ajay-portrait.jpg           # Studio portrait featured in Hero section
 ├── index.html                          # Entry HTML, metadata & Google Fonts
 ├── package.json                        # Scripts & dependencies
 ├── tsconfig.json / tsconfig.app.json   # Strict TypeScript configuration
