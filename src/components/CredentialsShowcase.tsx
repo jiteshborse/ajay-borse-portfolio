@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, GraduationCap, Trophy, ExternalLink, Github, BookOpen, Linkedin } from 'lucide-react';
+import { Award, GraduationCap, Trophy, ExternalLink, Github, BookOpen, Linkedin, FileText } from 'lucide-react';
 import {
   ACHIEVEMENTS,
   CERTIFICATIONS,
@@ -9,7 +9,11 @@ import {
   PROFILE,
 } from '../data/portfolio';
 
-export function CredentialsShowcase() {
+interface CredentialsShowcaseProps {
+  onOpenResume: () => void;
+}
+
+export function CredentialsShowcase({ onOpenResume }: CredentialsShowcaseProps) {
   const [tab, setTab] = useState<'certifications' | 'education'>('certifications');
 
   const accent = tab === 'certifications' ? '#ffa116' : '#58a6ff';
@@ -51,29 +55,40 @@ export function CredentialsShowcase() {
             </h2>
           </div>
 
-          {/* Pill toggle */}
-          <div className="inline-flex rounded-full border border-white/[0.08] bg-zinc-950/70 p-1 backdrop-blur-xl">
+          {/* Pill toggle + Resume button */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex rounded-full border border-white/[0.08] bg-zinc-950/70 p-1 backdrop-blur-xl">
+              <button
+                type="button"
+                onClick={() => setTab('certifications')}
+                className={`rounded-full px-4 sm:px-5 py-2 text-xs font-medium transition-all cursor-pointer ${
+                  tab === 'certifications'
+                    ? 'bg-[#ffa116] text-black shadow-[0_0_20px_rgba(255,161,22,0.35)]'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                Certifications &amp; Honors
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('education')}
+                className={`rounded-full px-4 sm:px-5 py-2 text-xs font-medium transition-all cursor-pointer ${
+                  tab === 'education'
+                    ? 'bg-[#58a6ff] text-black shadow-[0_0_20px_rgba(88,166,255,0.35)]'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                Education &amp; Profiles
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={() => setTab('certifications')}
-              className={`rounded-full px-4 sm:px-5 py-2 text-xs font-medium transition-all cursor-pointer ${
-                tab === 'certifications'
-                  ? 'bg-[#ffa116] text-black shadow-[0_0_20px_rgba(255,161,22,0.35)]'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-zinc-200 backdrop-blur-xl transition-all hover:border-white/30 hover:bg-white/[0.1] hover:text-white cursor-pointer"
             >
-              Certifications &amp; Honors
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab('education')}
-              className={`rounded-full px-4 sm:px-5 py-2 text-xs font-medium transition-all cursor-pointer ${
-                tab === 'education'
-                  ? 'bg-[#58a6ff] text-black shadow-[0_0_20px_rgba(88,166,255,0.35)]'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Education &amp; Profiles
+              <FileText size={14} />
+              <span>Resume PDF</span>
             </button>
           </div>
         </div>

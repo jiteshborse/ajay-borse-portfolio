@@ -10,6 +10,7 @@ import { AboutEmber } from './components/AboutEmber';
 import { CredentialsShowcase } from './components/CredentialsShowcase';
 import { Footer } from './components/Footer';
 import { Dock } from './components/Dock';
+import { ResumeModal } from './components/ResumeModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +26,7 @@ const SECTION_IDS = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
+  const [resumeOpen, setResumeOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   // Smooth scrolling via Lenis synchronized with GSAP ScrollTrigger
@@ -92,15 +94,19 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#080808] text-white selection:bg-neutral-800 selection:text-white">
       <main>
-        <Hero onExploreWork={() => handleNavigate('experience')} />
+        <Hero
+          onExploreWork={() => handleNavigate('experience')}
+          onOpenResume={() => setResumeOpen(true)}
+        />
         <ExperienceJournal />
         <ProjectsShowcase />
         <TechArchitecture />
         <AboutEmber />
-        <CredentialsShowcase />
+        <CredentialsShowcase onOpenResume={() => setResumeOpen(true)} />
       </main>
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} onOpenResume={() => setResumeOpen(true)} />
       <Dock activeSection={activeSection} onNavigate={handleNavigate} />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }

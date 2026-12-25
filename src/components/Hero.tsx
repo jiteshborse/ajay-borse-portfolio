@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Mail, Linkedin, Github, BookOpen, X } from 'lucide-react';
+import { ArrowRight, Mail, Linkedin, Github, BookOpen, X, FileText } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { SparkleIcon } from './SparkleIcon';
 
 interface HeroProps {
   onExploreWork: () => void;
+  onOpenResume: () => void;
 }
 
-export function Hero({ onExploreWork }: HeroProps) {
+export function Hero({ onExploreWork, onOpenResume }: HeroProps) {
   const [connectOpen, setConnectOpen] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -230,12 +231,12 @@ export function Hero({ onExploreWork }: HeroProps) {
           — exploring AI/ML &amp; Generative AI.
         </motion.p>
 
-        {/* Morphing Primary CTA ("Let's Connect" -> circular action bar in-place) */}
+        {/* Morphing Primary CTA ("Let's Connect" -> circular action bar in-place) + Resume button */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          className="flex h-[70px] items-center justify-center mt-2"
+          className="flex min-h-[70px] flex-wrap items-center justify-center gap-3 mt-2"
         >
           <AnimatePresence mode="wait" initial={false}>
             {!connectOpen ? (
@@ -316,6 +317,15 @@ export function Hero({ onExploreWork }: HeroProps) {
               </motion.div>
             )}
           </AnimatePresence>
+
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="group inline-flex items-center gap-2 rounded-[32px] border border-white/12 bg-white/[0.03] px-5 py-3.5 text-sm sm:text-base font-light text-zinc-200 backdrop-blur-xl transition-all duration-300 hover:border-white/30 hover:bg-white/[0.09] hover:text-white hover:scale-[1.02] cursor-pointer"
+          >
+            <FileText size={16} className="text-zinc-400 transition-colors group-hover:text-white" />
+            <span>Resume</span>
+          </button>
         </motion.div>
 
         {/* Subtle scroll cue */}

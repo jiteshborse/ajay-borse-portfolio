@@ -8,6 +8,7 @@ An editorial, high-contrast dark portfolio website showcasing engineering experi
 
 [![Live Projects](https://img.shields.io/badge/StockMind_AI-Live_Demo-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://stock-predictor-o486.vercel.app/login)
 [![Dairy ERP](https://img.shields.io/badge/Dairy_ERP-Live_Demo-E11D48?style=for-the-badge&logo=vercel&logoColor=white)](https://dairy-erp-alpha.vercel.app/)
+[![Resume PDF](https://img.shields.io/badge/Resume-PDF_Preview-818CF8?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](./public/Ajay_Borse_Resume.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ajay_Borse-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ajay-borse-4a437a344/)
 [![GitHub](https://img.shields.io/badge/GitHub-ajay--borse-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ajay-borse)
 [![Substack](https://img.shields.io/badge/Substack-@ajayborse-FF6719?style=for-the-badge&logo=substack&logoColor=white)](https://substack.com/@ajayborse)
@@ -48,6 +49,7 @@ All personal content, work logs, projects, tech nodes, education, certifications
 | **Tech Stack** | `#tech` | Responsive `gsap.matchMedia()` ScrollTrigger canvas morphing from an orbiting node ellipse into a 5-column architecture diagram connected by animated gold SVG bezier pulses on desktop/tablet, plus a clean 2-column grid on mobile. |
 | **About Me** | `#about` | Interactive **Ember Torch** spotlight reveal over warm cream (`#F2EEE6`) and gold (`#C5A880`) typography with ambient floating particles and an accessible **Illuminate Full Story** toggle. |
 | **Credentials & Growth** | `#credentials` | Asymmetric dual-tab showcase switching between **Certifications & Honors** (Amber `#ffa116`) and **Education & Profiles** (Blue `#58a6ff`), accompanied by highlight stat cards and scrolling marquee pills. |
+| **Resume Preview** | Modal | Embedded interactive PDF viewer modal (`ResumeModal`) with one-click open-in-tab and direct download for `Ajay_Borse_Resume.pdf`, accessible from Hero, Credentials, and Footer. |
 | **Footer & Navigation** | `#contact` | Rounded CTA card with one-click copy-email toast, dual-layer slide-up footer links, availability badge, macOS-style proximity-magnification bottom dock (desktop/tablet), and an auto-closing compact horizontal FAB menu (mobile). |
 
 ---
@@ -90,6 +92,8 @@ All personal content, work logs, projects, tech nodes, education, certifications
 
 ```text
 ajay-borse-portfolio/
+├── public/
+│   └── Ajay_Borse_Resume.pdf           # Static downloadable & embedded resume PDF
 ├── index.html                          # Entry HTML, metadata & Google Fonts
 ├── package.json                        # Scripts & dependencies
 ├── tsconfig.json / tsconfig.app.json   # Strict TypeScript configuration
@@ -108,6 +112,7 @@ ajay-borse-portfolio/
         ├── TechArchitecture.tsx        # GSAP ScrollTrigger wired architecture graph
         ├── AboutEmber.tsx              # Interactive Ember Torch spotlight reveal
         ├── CredentialsShowcase.tsx     # Dual-tab Certifications & Education showcase
+        ├── ResumeModal.tsx             # Embedded PDF resume preview & download modal
         ├── Footer.tsx                  # Contact CTA, copy-email, marquee & links
         ├── Dock.tsx                    # macOS magnification dock & mobile FAB bar
         └── SparkleIcon.tsx             # Reusable 4-point sparkle accent SVG

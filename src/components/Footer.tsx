@@ -7,11 +7,13 @@ function AnimatedFooterLink({
   href,
   external = false,
   onClick,
+  showArrow = false,
 }: {
   label: string;
   href?: string;
   external?: boolean;
   onClick?: () => void;
+  showArrow?: boolean;
 }) {
   const content = (
     <span className="relative inline-block overflow-hidden h-[1.35em] leading-[1.35em] align-middle">
@@ -32,7 +34,9 @@ function AnimatedFooterLink({
         className="group inline-flex items-center gap-1.5 text-sm cursor-pointer"
       >
         {content}
-        <ArrowUp size={13} className="text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:text-indigo-400" />
+        {showArrow && (
+          <ArrowUp size={13} className="text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:text-indigo-400" />
+        )}
       </button>
     );
   }
@@ -51,9 +55,10 @@ function AnimatedFooterLink({
 
 interface FooterProps {
   onNavigate: (id: string) => void;
+  onOpenResume: () => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onOpenResume }: FooterProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -221,7 +226,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             <ul className="flex flex-col gap-3">
               <li>
-                <AnimatedFooterLink label="Credentials" href="#credentials" />
+                <AnimatedFooterLink label="Resume PDF" onClick={onOpenResume} />
               </li>
               <li>
                 <AnimatedFooterLink
@@ -238,7 +243,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 />
               </li>
               <li>
-                <AnimatedFooterLink label="Back to Top" onClick={() => onNavigate('hero')} />
+                <AnimatedFooterLink label="Back to Top" onClick={() => onNavigate('hero')} showArrow />
               </li>
             </ul>
           </div>
