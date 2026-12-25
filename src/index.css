@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --font-outfit: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-instrument-serif: "Instrument Serif", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-handwriting: "Caveat", cursive;
+
+  --background: #080808;
+  --foreground: #fafafa;
+  --card: #141417;
+  --surface-hero: #050505;
+  --cream: #f2eee6;
+  --warm-gold: #c5a880;
+  --arch-gold: #d4af37;
+  --indigo-accent: #818cf8;
+  --amber-accent: #ffa116;
+  --blue-accent: #58a6ff;
+}
+
+html {
+  background-color: #080808;
+  color: #ffffff;
+  font-family: var(--font-outfit);
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  overflow-x: clip;
+}
+
+body {
+  background-color: #080808;
+  color: #ffffff;
+  font-family: var(--font-outfit);
+  overflow-x: clip;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Typography helpers */
+.font-outfit {
+  font-family: var(--font-outfit);
+}
+
+.font-instrument-serif {
+  font-family: var(--font-instrument-serif);
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+/* Glass surfaces */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card {
+  background: rgba(20, 20, 23, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Spinning conic gradient border for project showcase cards */
+@keyframes border-spin {
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+
+.project-conic-border {
+  position: relative;
+  border-radius: var(--border-radius, 32px);
+  padding: var(--border-width, 6px);
+  background: conic-gradient(
+    from var(--gradient-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    var(--accent-color, #4f46e5) 60deg,
+    rgba(255, 255, 255, 0.25) 110deg,
+    rgba(255, 255, 255, 0.04) 180deg,
+    var(--accent-color, #4f46e5) 260deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  animation: border-spin 7s linear infinite;
+  animation-play-state: paused;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+
+.project-conic-border:hover,
+.project-conic-border[data-active="true"] {
+  animation-play-state: running;
+}
+
+/* Waving hand animation */
+@keyframes wave-hand {
+  0%, 60%, 100% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  30% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave-hand 2.5s infinite;
+}
+
+/* Fluid color cycle for sparkle & editorial accents */
+@keyframes fluid-color {
+  0%, 100% {
+    color: #d946ef;
+    filter: drop-shadow(0 0 8px rgba(217, 70, 239, 0.45));
+  }
+  33% {
+    color: #8b5cf6;
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.45));
+  }
+  66% {
+    color: #0ea5e9;
+    filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.45));
+  }
+}
+
+.animate-fluid-color {
+  animation: fluid-color 6s ease-in-out infinite;
+}
+
+@keyframes fluid-bg-text {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-fluid-text {
+  background: linear-gradient(90deg, #e2e8f0, #d4af37, #a78bfa, #38bdf8, #e2e8f0);
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fluid-bg-text 8s ease-in-out infinite;
+}
+
+/* Floating dust particles */
+@keyframes float-particle {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-90px) translateX(24px);
+    opacity: 0;
+  }
+}
+
+.animate-float-particle {
+  animation: float-particle linear infinite;
+}
+
+/* Twinkle stars in Tech stage */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+/* Sparkle drift */
+@keyframes sparkle-float {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.animate-sparkle-float {
+  animation: sparkle-float 4s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-fast:hover {
+  animation-play-state: paused;
+}
+
+/* SVG gold bezier wire travel pulse */
+@keyframes wire-travel {
+  0% {
+    stroke-dashoffset: 190;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wire-pulse {
+  stroke-dasharray: 28 162;
+  animation: wire-travel 3.6s linear infinite;
+}
+
+/* Ruled notebook paper inside Field Journal */
+.ruled-paper {
+  background-color: #f8f4ea;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(148, 163, 184, 0.24) 28px
+  );
+  color: #1e2430;
+}
+
+.ruled-paper ::selection {
+  background-color: #fde047;
+  color: #111827;
+}
+
+/* Flame flicker for Ember Torch */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-1deg);
+  }
+  25% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+  }
+  50% {
+    transform: scale(0.95, 1.07) rotate(-1deg);
+  }
+  75% {
+    transform: scale(1.03, 0.98) rotate(1deg);
+  }
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.4s ease-in-out infinite;
+}
+
+/* Subtle hero ambient breathing */
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, 1%, 0);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 20s ease-in-out infinite;
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-fast,
+  .animate-wave,
+  .animate-ambient-drift,
+  .animate-float-particle,
+  .animate-twinkle,
+  .animate-sparkle-float,
+  .wire-pulse,
+  .project-conic-border {
+    animation: none !important;
+  }
+}
